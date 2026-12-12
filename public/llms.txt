@@ -1,0 +1,59 @@
+# MyFitnessGoals
+
+> MyFitnessGoals is a bilingual (English + Croatian) workout tracking and personal training platform for iOS, Android, and the web. Lifters, runners, and hybrid athletes plan workouts, log progress, and follow training programs; certified personal trainers coach clients online, deliver structured programs, and track client progress. The canonical site root is https://www.myfitnessgoals.app, with every English URL below also available at the `/hr/` equivalent.
+
+## Core pages
+
+- [Home](https://www.myfitnessgoals.app/en): Product overview, benefits, social proof, and download links for iOS and Android.
+- [Features](https://www.myfitnessgoals.app/en/features): Full feature list for athletes and trainers, including workout builder, progress tracking, program delivery, client management, and messaging.
+- [FAQ](https://www.myfitnessgoals.app/en/faq): Answers about pricing, platforms, trainer onboarding, supported devices, and account management.
+- [Contact](https://www.myfitnessgoals.app/en/contact): Contact form for support, partnerships, and trainer inquiries.
+
+## Blog
+
+- [Blog index](https://www.myfitnessgoals.app/en/blog): Paginated archive of all evidence-informed training, nutrition, supplement, and recovery articles.
+- [Japanese Walking for Beginners: Better Than 10,000 Steps?](https://www.myfitnessgoals.app/en/blog/japanese-walking-better-than-10000-steps): Interval walking method, how it compares to step targets, and a beginner protocol.
+- [Zone 2 Cardio Explained: Heart Rate, Benefits, and a Beginner Plan](https://www.myfitnessgoals.app/en/blog/zone-2-cardio-heart-rate-benefits-beginner-plan): What zone 2 is, why it matters, and how to find your zone without lab testing.
+- [Body Recomposition Guide: How To Lose Fat and Build Muscle at the Same Time](https://www.myfitnessgoals.app/en/blog/body-recomposition-lose-fat-build-muscle): Training, nutrition, and recovery requirements for simultaneous fat loss and muscle gain.
+- [How Many Calories and Protein Do You Need to Lose Fat or Build Muscle?](https://www.myfitnessgoals.app/en/blog/calories-protein-fat-loss-muscle-gain): Calorie and protein targets for cutting, bulking, and maintenance.
+- [Creatine Guide: Benefits, Dosage, Timing, and Common Mistakes](https://www.myfitnessgoals.app/en/blog/creatine-guide-benefits-dosage-side-effects): Evidence-based overview of creatine monohydrate.
+- [Home Workout Plan for Beginners: Simple Weekly Routine That Actually Works](https://www.myfitnessgoals.app/en/blog/home-workout-plan-for-beginners): Minimal-equipment weekly routine for absolute beginners.
+- [TDEE Calorie Calculator: How Many Calories Do You Actually Need?](https://www.myfitnessgoals.app/en/blog/tdee-calorie-calculator-how-many-calories-do-you-need): How TDEE is calculated and how to use it for fat loss or muscle gain.
+- [Ozempic, Wegovy, and Muscle Loss: How to Train While Losing Weight on GLP-1](https://www.myfitnessgoals.app/en/blog/ozempic-wegovy-weight-loss-muscle-loss-how-to-train): Preserving lean mass while losing weight on GLP-1 medications.
+- [Walking Pad Weight Loss Results: Can a Desk Treadmill Actually Help?](https://www.myfitnessgoals.app/en/blog/walking-pad-weight-loss-results-desk-treadmill-guide): Realistic walking-pad expectations and how to integrate them with structured training.
+- [Creatine for Women: Benefits, Dosage, Weight Gain Myths, and Who Should Skip It](https://www.myfitnessgoals.app/en/blog/creatine-for-women-benefits-dosage-weight-gain-myths): Creatine specifically for female lifters, including pregnancy and water-retention concerns.
+- [HYROX for Beginners: Training Plan, Stations, and Pre-Race Mistakes](https://www.myfitnessgoals.app/en/blog/hyrox-for-beginners-training-plan-mistakes-first-race): Race format, the 8 stations, and how to prepare for your first event.
+- [Strength Training After 40: Why Lifting Weights Matters More Than Cardio](https://www.myfitnessgoals.app/en/blog/strength-training-after-40-why-lifting-weights-matters-more-than-cardio): Why resistance training becomes the priority over 40 and how to start safely.
+
+## Free tools
+
+- [Fitness tools index](https://www.myfitnessgoals.app/en/tools): Directory of all free calculators.
+- [TDEE Calculator](https://www.myfitnessgoals.app/en/tools/tdee-calculator): Estimates total daily energy expenditure from age, sex, weight, height, and activity level.
+- [Protein Calculator](https://www.myfitnessgoals.app/en/tools/protein-calculator): Calculates daily protein target based on body weight and training goal.
+- [One Rep Max Calculator](https://www.myfitnessgoals.app/en/tools/one-rep-max-calculator): Estimates 1RM from a submaximal lift using common formulas (Epley, Brzycki).
+
+## Topic landing pages
+
+- [Workout Tracker App](https://www.myfitnessgoals.app/en/workout-tracker-app): Logging workouts, tracking sets and reps, and reviewing progress over time.
+- [Workout Planner App](https://www.myfitnessgoals.app/en/workout-planner-app): Building structured weekly routines and progressive programs.
+- [Personal Trainer Software](https://www.myfitnessgoals.app/en/personal-trainer-software): All-in-one tooling for trainers, including client management, program delivery, messaging, and billing.
+- [Client Progress Tracking](https://www.myfitnessgoals.app/en/client-progress-tracking): How coaches can monitor client adherence, performance, and body metrics.
+- [Online Coaching Platform](https://www.myfitnessgoals.app/en/online-coaching-platform): Delivering remote coaching at scale with structured check-ins.
+- [Find a Personal Trainer](https://www.myfitnessgoals.app/en/find-a-personal-trainer): How clients can discover and work with certified trainers on the platform.
+- [Gym Workout App](https://www.myfitnessgoals.app/en/gym-workout-app): Tracking gym workouts including barbell, dumbbell, and machine work.
+- [Workout Journal App](https://www.myfitnessgoals.app/en/workout-journal-app): Long-term training journal with PRs, volume tracking, and notes.
+
+## Mobile apps
+
+- [iOS App Store](https://apps.apple.com/hr/app/myfitnessgoals/id6758235747): Download for iPhone and iPad.
+- [Google Play](https://play.google.com/store/apps/details?id=org.hotfix.myfitnessgoals.androidApp): Download for Android.
+
+## Legal
+
+- [Privacy Policy](https://www.myfitnessgoals.app/en/legal/privacy): How user data is collected, stored, and processed.
+- [Terms of Service](https://www.myfitnessgoals.app/en/legal/terms): Terms governing use of the platform.
+
+## Optional
+
+- [Sitemap XML](https://www.myfitnessgoals.app/sitemap.xml): Full machine-readable URL index, including the Croatian locale.
+- [robots.txt](https://www.myfitnessgoals.app/robots.txt): Crawler rules.

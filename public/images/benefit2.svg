@@ -1,0 +1,21 @@
+<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#F3F3F5"/>
+  <circle cx="200" cy="200" r="120" fill="#064A77" opacity="0.1"/>
+  <circle cx="140" cy="180" r="50" fill="white" stroke="#064A77" stroke-width="3"/>
+  <circle cx="140" cy="165" r="15" fill="#064A77" opacity="0.3"/>
+  <rect x="125" y="185" width="30" height="4" rx="2" fill="#064A77" opacity="0.2"/>
+  <circle cx="260" cy="180" r="50" fill="white" stroke="#064A77" stroke-width="3"/>
+  <circle cx="260" cy="165" r="15" fill="#064A77" opacity="0.3"/>
+  <rect x="245" y="185" width="30" height="4" rx="2" fill="#064A77" opacity="0.2"/>
+  <circle cx="200" cy="280" r="50" fill="white" stroke="#064A77" stroke-width="3"/>
+  <circle cx="200" cy="265" r="15" fill="#064A77" opacity="0.3"/>
+  <rect x="185" y="285" width="30" height="4" rx="2" fill="#064A77" opacity="0.2"/>
+  <path d="M165 160L235 160" stroke="#064A77" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M165 200L185 255" stroke="#064A77" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M235 200L215 255" stroke="#064A77" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="280" y="100" width="60" height="80" rx="8" fill="white" stroke="#064A77" stroke-width="2"/>
+  <rect x="290" y="115" width="40" height="4" rx="2" fill="#064A77" opacity="0.3"/>
+  <rect x="290" y="130" width="30" height="3" rx="1.5" fill="#064A77" opacity="0.2"/>
+  <rect x="290" y="145" width="35" height="3" rx="1.5" fill="#064A77" opacity="0.2"/>
+  <rect x="290" y="160" width="25" height="3" rx="1.5" fill="#064A77" opacity="0.2"/>
+</svg>

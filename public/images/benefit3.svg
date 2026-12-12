@@ -1,0 +1,16 @@
+<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#F3F3F5"/>
+  <circle cx="200" cy="200" r="100" fill="#064A77" opacity="0.1"/>
+  <rect x="100" y="140" width="200" height="140" rx="12" fill="white" stroke="#064A77" stroke-width="3"/>
+  <rect x="120" y="160" width="60" height="8" rx="4" fill="#064A77" opacity="0.3"/>
+  <rect x="120" y="180" width="160" height="80" rx="8" fill="#F3F3F5"/>
+  <rect x="130" y="240" width="20" height="10" rx="2" fill="#064A77" opacity="0.4"/>
+  <rect x="160" y="230" width="20" height="20" rx="2" fill="#064A77" opacity="0.5"/>
+  <rect x="190" y="215" width="20" height="35" rx="2" fill="#064A77" opacity="0.6"/>
+  <rect x="220" y="200" width="20" height="50" rx="2" fill="#064A77" opacity="0.8"/>
+  <rect x="250" y="190" width="20" height="60" rx="2" fill="#064A77"/>
+  <circle cx="300" cy="120" r="35" fill="#064A77" opacity="0.2"/>
+  <path d="M285 120L295 130L318 105" stroke="#064A77" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="300" r="25" fill="#064A77" opacity="0.15"/>
+  <path d="M92 300L100 308L110 292" stroke="#064A77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

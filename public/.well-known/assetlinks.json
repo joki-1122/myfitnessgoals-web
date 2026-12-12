@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hotfix.myfitnessgoals",
+      "sha256_cert_fingerprints": [
+        "D8:DE:F0:5A:C0:93:10:DA:89:4A:9F:13:0F:62:0A:EC:8D:DF:E9:F5:39:58:50:34:5D:C3:49:26:CD:46:95:7A"
+      ]
+    }
+  }
+]

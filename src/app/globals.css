@@ -1,0 +1,379 @@
+@import 'tailwindcss';
+
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* New design tokens */
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-teal-accent: var(--teal-accent);
+  --color-teal-accent-container: var(--teal-accent-container);
+  --color-on-teal-accent: var(--on-teal-accent);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-disabled: var(--text-disabled);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-brand-gradient-from: var(--brand-gradient-from);
+  --color-brand-gradient-to: var(--brand-gradient-to);
+  --color-primary-hover: var(--primary-hover);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Core */
+  --background: #f6f9fc;
+  --foreground: #13212e;
+
+  /* Card / Popover */
+  --card: #ffffff;
+  --card-foreground: #13212e;
+  --popover: #ffffff;
+  --popover-foreground: #13212e;
+
+  /* Primary */
+  --primary: #0e5d8f;
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #eaf1f7;
+  --secondary-foreground: #13212e;
+
+  /* Muted */
+  --muted: #eaf1f7;
+  --muted-foreground: #4d6275;
+
+  /* Accent (shadcn accent - surfaceVariant) */
+  --accent: #eaf1f7;
+  --accent-foreground: #13212e;
+
+  /* Destructive */
+  --destructive: #b83b3b;
+  --destructive-foreground: #ffffff;
+
+  /* Border / Input / Ring */
+  --border: #d4dfe8;
+  --input: #d4dfe8;
+  --ring: #0e5d8f;
+
+  /* New custom tokens */
+  --primary-container: #dceffd;
+  --on-primary-container: #0b3554;
+  --teal-accent: #16b8b0;
+  --teal-accent-container: #ddf8f5;
+  --on-teal-accent: #103a37;
+  --text-tertiary: #6e8192;
+  --text-disabled: #a9bccb;
+  --success: #1fa971;
+  --warning: #a36b0f;
+  --error: #b83b3b;
+  --info: #2b7fc5;
+  --primary-hover: #0a4e78;
+  --dim-overlay: rgba(19, 33, 46, 0.25);
+
+  /* Calendar aliases (DESIGN.md names) for the tokens above */
+  --ocean: var(--primary);
+  --ocean-press: var(--primary-hover);
+  --ocean-subdued: var(--primary-container);
+  --teal: var(--teal-accent);
+  --teal-subdued: var(--teal-accent-container);
+  /* Text on the teal container (not on the teal accent itself) */
+  --on-teal: #0f5e59;
+  --teal-border: #bfeee9;
+  --ocean-border: #c4e3fb;
+  --error-bg: #fbecec;
+  --error-border: #f0cfcf;
+
+  /* Charts */
+  --chart-1: #0e5d8f;
+  --chart-2: #16b8b0;
+  --chart-3: #1fa971;
+  --chart-4: #a36b0f;
+  --chart-5: #2b7fc5;
+
+  /* Sidebar — Stripe pattern: matches canvas tone, divided by a 1px border,
+     active state is a subtle primary-tinted pill (not a bold filled pill). */
+  --sidebar: #f6f9fc;
+  --sidebar-background: 210 33% 97%;
+  --sidebar-foreground: #13212e;
+  --sidebar-primary: #0e5d8f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dceffd;
+  --sidebar-accent-foreground: #0e5d8f;
+  --sidebar-border: #d4dfe8;
+  --sidebar-ring: #0e5d8f;
+
+  /* Gradient */
+  --content-gradient: linear-gradient(135deg, #f6f9fc 0%, #eaf1f7 100%);
+
+  /* Landing page */
+  --hero-gradient: linear-gradient(160deg, var(--card) 0%, var(--muted) 50%, #d9eaf5 100%);
+  --cta-gradient: linear-gradient(to bottom right, #0a4e78, var(--primary), #0b3554);
+  --brand-gradient-from: var(--primary);
+  --brand-gradient-to: var(--teal-accent);
+}
+
+.dark {
+  /* Core */
+  --background: #0d141b;
+  --foreground: #e7f0f7;
+
+  /* Card / Popover */
+  --card: #18222c;
+  --card-foreground: #e7f0f7;
+  --popover: #18222c;
+  --popover-foreground: #e7f0f7;
+
+  /* Primary */
+  --primary: #67b8e8;
+  --primary-foreground: #0b3554;
+
+  /* Secondary */
+  --secondary: #22313d;
+  --secondary-foreground: #e7f0f7;
+
+  /* Muted */
+  --muted: #22313d;
+  --muted-foreground: #a9bccb;
+
+  /* Accent */
+  --accent: #22313d;
+  --accent-foreground: #e7f0f7;
+
+  /* Destructive */
+  --destructive: #e06060;
+  --destructive-foreground: #ffffff;
+
+  /* Border / Input / Ring */
+  --border: #314351;
+  --input: #314351;
+  --ring: #67b8e8;
+
+  /* Custom tokens */
+  --primary-container: #11324d;
+  --on-primary-container: #c7e8ff;
+  --teal-accent: #62e3da;
+  --teal-accent-container: #103a37;
+  --on-teal-accent: #103a37;
+  --text-tertiary: #8fa2b2;
+  --text-disabled: #6e8192;
+  --success: #54d39f;
+  --warning: #d4991f;
+  --error: #e06060;
+  --info: #79b9f0;
+  --primary-hover: #7ec5f0;
+  --dim-overlay: rgba(231, 240, 247, 0.25);
+
+  /* Charts */
+  --chart-1: #67b8e8;
+  --chart-2: #62e3da;
+  --chart-3: #54d39f;
+  --chart-4: #d4991f;
+  --chart-5: #79b9f0;
+
+  /* Sidebar — Stripe pattern in dark mode */
+  --sidebar: #0d141b;
+  --sidebar-background: 208 36% 8%;
+  --sidebar-foreground: #e7f0f7;
+  --sidebar-primary: #67b8e8;
+  --sidebar-primary-foreground: #0b3554;
+  --sidebar-accent: #11324d;
+  --sidebar-accent-foreground: #67b8e8;
+  --sidebar-border: #1f2d3a;
+  --sidebar-ring: #67b8e8;
+
+  /* Gradient */
+  --content-gradient: linear-gradient(135deg, #0d141b 0%, #18222c 100%);
+
+  /* Landing page */
+  --hero-gradient: linear-gradient(160deg, var(--background) 0%, var(--card) 50%, #1a2836 100%);
+  --cta-gradient: linear-gradient(to bottom right, #0e3b5c, #1a4a6e, #11324d);
+  --brand-gradient-from: var(--primary);
+  --brand-gradient-to: var(--teal-accent);
+  --error-bg: #3a1c1c;
+  --error-border: #6b2c2c;
+  --on-teal: #9ff0e8;
+  --teal-border: #1f5a55;
+  --ocean-border: #1d4a6e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button,
+  a,
+  [role='button'],
+  [type='button'],
+  [type='submit'],
+  [type='reset'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Card hover effects */
+@layer utilities {
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+  .card-hover:hover {
+    @apply shadow-lg -translate-y-0.5;
+  }
+}
+
+/* Subtle shadows */
+:root .shadow-subtle {
+  box-shadow:
+    0 1px 2px rgba(19, 33, 46, 0.04),
+    0 1px 3px rgba(19, 33, 46, 0.06);
+}
+
+:root .shadow-card {
+  box-shadow:
+    0 1px 3px rgba(19, 33, 46, 0.04),
+    0 4px 12px rgba(19, 33, 46, 0.04);
+}
+
+.dark .shadow-subtle {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.dark .shadow-card {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@layer utilities {
+  .bg-dashboard {
+    background-image: var(--content-gradient);
+    background-color: var(--background);
+  }
+
+  /* Safari-safe performance bar animation using only transform */
+  .perf-bar-fill {
+    -webkit-transform-origin: left center;
+    transform-origin: left center;
+    -webkit-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .perf-bar-fill.animate {
+    -webkit-transform: scaleX(1);
+    transform: scaleX(1);
+  }
+
+  .bg-hero-gradient {
+    background-image: var(--hero-gradient);
+  }
+  .bg-cta-gradient {
+    background-image: var(--cta-gradient);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

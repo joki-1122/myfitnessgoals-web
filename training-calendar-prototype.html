@@ -1,0 +1,2616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyFitnessGoals — Training Calendar & Target Weights · Concept Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ocean: #0e5d8f;
+        --ocean-deep: #0a4e78;
+        --ocean-press: #0b3554;
+        --ocean-soft: #67b8e8;
+        --ocean-subdued: #dceffd;
+        --teal: #16b8b0;
+        --teal-soft: #62e3da;
+        --teal-subdued: #ddf8f5;
+        --on-teal: #103a37;
+        --canvas: #ffffff;
+        --bg: #f6f9fc;
+        --canvas-soft: #eaf1f7;
+        --hairline: #d4dfe8;
+        --hairline-2: #a8c3de;
+        --ink: #13212e;
+        --ink-2: #4d6275;
+        --ink-mute: #6e8192;
+        --ink-disabled: #a9bccb;
+        --success: #1fa971;
+        --success-bg: #e4f6ee;
+        --warning: #a36b0f;
+        --warning-bg: #faf0dd;
+        --error: #b83b3b;
+        --error-bg: #f8e6e6;
+        --info: #2b7fc5;
+        --r: 0.625rem;
+        --r-sm: 0.4rem;
+        --r-lg: 1rem;
+        --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+        --shadow-sm: 0 1px 2px rgba(14, 93, 143, 0.06), 0 1px 3px rgba(19, 33, 46, 0.05);
+        --shadow: 0 4px 16px -4px rgba(14, 93, 143, 0.14), 0 2px 6px -2px rgba(19, 33, 46, 0.06);
+        --shadow-lg:
+          0 24px 60px -18px rgba(11, 53, 84, 0.28), 0 8px 20px -10px rgba(19, 33, 46, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
+      }
+
+      /* ---------- Deck shell ---------- */
+      .deck {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 12px 22px;
+        background: rgba(246, 249, 252, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding-right: 6px;
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        flex: none;
+        background: linear-gradient(140deg, var(--ocean) 10%, var(--teal) 120%);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 12px -3px rgba(14, 93, 143, 0.5);
+      }
+      .logo svg {
+        width: 17px;
+        height: 17px;
+        color: #fff;
+      }
+      .brand b {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-size: 15px;
+      }
+      .brand .sub {
+        color: var(--ink-mute);
+        font-size: 12px;
+        margin-top: -2px;
+      }
+      .concept-badge {
+        margin-left: 2px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ocean);
+        background: var(--ocean-subdued);
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid #c4e3fb;
+      }
+      .scenes {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        flex: 1;
+        min-width: 240px;
+      }
+      .scene-tab {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-2);
+        padding: 6px 11px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        transition: 0.18s ease;
+      }
+      .scene-tab .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--hairline-2);
+      }
+      .scene-tab:hover {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+      .scene-tab.active {
+        background: var(--ink);
+        color: #fff;
+      }
+      .scene-tab.active .dot {
+        background: var(--teal-soft);
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .counter {
+        font-size: 12px;
+        color: var(--ink-mute);
+        min-width: 40px;
+        text-align: center;
+      }
+      .nav-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: var(--ink-2);
+        transition: 0.18s ease;
+      }
+      .nav-btn:hover {
+        color: var(--ocean);
+        border-color: var(--ocean-soft);
+        box-shadow: var(--shadow-sm);
+      }
+      .nav-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .stage {
+        flex: 1;
+        display: grid;
+        place-items: start center;
+        padding: 40px 24px 70px;
+      }
+      .scene {
+        display: none;
+        width: 100%;
+        max-width: 1180px;
+        animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .scene.active {
+        display: block;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .stagger > * {
+        animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .stagger > *:nth-child(1) {
+        animation-delay: 0.04s;
+      }
+      .stagger > *:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .stagger > *:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+      .stagger > *:nth-child(4) {
+        animation-delay: 0.22s;
+      }
+
+      .scene-head {
+        max-width: 760px;
+        margin: 0 auto 26px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 12px;
+      }
+      .eyebrow .step {
+        color: var(--ink-mute);
+      }
+      .scene-head h2 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        margin: 0 0 12px;
+      }
+      .scene-head p {
+        font-size: 16px;
+        color: var(--ink-2);
+        margin: 0 auto;
+        max-width: 600px;
+      }
+
+      .progress {
+        height: 3px;
+        background: var(--canvas-soft);
+      }
+      .progress .bar {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--ocean), var(--teal));
+        transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ---------- App frame ---------- */
+      .frame {
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: var(--shadow-lg);
+      }
+      .frame-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 15px;
+        background: #fbfdff;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .frame-bar .tl {
+        display: flex;
+        gap: 7px;
+      }
+      .frame-bar .tl i {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: #dfe7ee;
+      }
+      .frame-bar .url {
+        margin-left: 10px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        background: #fff;
+        border: 1px solid var(--hairline);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 228px 1fr;
+        min-height: 560px;
+      }
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--hairline);
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+      }
+      .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 8px 16px;
+      }
+      .side-brand .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+      .side-brand b {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .nav-group-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-disabled);
+        padding: 14px 10px 6px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 11px;
+        border-radius: 9px;
+        color: var(--ink-2);
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: default;
+        margin-bottom: 1px;
+      }
+      .nav-item svg {
+        width: 17px;
+        height: 17px;
+        flex: none;
+        opacity: 0.85;
+      }
+      .nav-item.active {
+        background: var(--ocean);
+        color: #fff;
+      }
+      .nav-item.active svg {
+        opacity: 1;
+      }
+      .nav-item:not(.active):hover {
+        background: var(--canvas-soft);
+        color: var(--ink);
+      }
+      .side-foot {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-top: 1px solid var(--hairline);
+      }
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        background: linear-gradient(135deg, var(--ocean), var(--teal));
+      }
+      .side-foot .who b {
+        font-size: 13px;
+        font-weight: 600;
+        display: block;
+        line-height: 1.2;
+      }
+      .side-foot .who span {
+        font-size: 11.5px;
+        color: var(--ink-mute);
+      }
+
+      .main {
+        padding: 24px 28px;
+        background: var(--bg);
+        overflow: hidden;
+      }
+      .page-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .page-head h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 25px;
+        letter-spacing: -0.01em;
+        margin: 0 0 3px;
+      }
+      .page-head .crumb {
+        font-size: 12.5px;
+        color: var(--ink-mute);
+      }
+      .page-head .crumb b {
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+
+      /* buttons */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 9px 17px;
+        border: 1px solid transparent;
+        cursor: default;
+        white-space: nowrap;
+      }
+      .pill svg {
+        width: 16px;
+        height: 16px;
+      }
+      .pill.primary {
+        background: var(--ocean);
+        color: #fff;
+        box-shadow: 0 6px 16px -6px rgba(14, 93, 143, 0.5);
+      }
+      .pill.ghost {
+        background: #fff;
+        color: var(--ink-2);
+        border-color: var(--hairline);
+      }
+      .pill.teal {
+        background: var(--teal);
+        color: #04302d;
+      }
+      .pill.lg {
+        padding: 12px 22px;
+        font-size: 15px;
+      }
+
+      /* chips / badges */
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .chip .d {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+      }
+      .chip.done {
+        background: var(--teal-subdued);
+        color: var(--on-teal);
+      }
+      .chip.planned {
+        background: var(--ocean-subdued);
+        color: var(--ocean-press);
+      }
+      .chip.missed {
+        background: var(--error-bg);
+        color: var(--error);
+      }
+      .chip.rest {
+        background: var(--canvas-soft);
+        color: var(--ink-mute);
+      }
+      .chip.today {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      /* ---------- Calendar ---------- */
+      .calwrap {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+      }
+      .cal-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .cal-top .mon {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 20px;
+      }
+      .cal-top .seg {
+        display: flex;
+        background: var(--canvas-soft);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .cal-top .seg span {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-mute);
+        padding: 5px 13px;
+        border-radius: 999px;
+      }
+      .cal-top .seg span.on {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+      .dow {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .dow span {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-mute);
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+      .cell {
+        aspect-ratio: 1/0.92;
+        border-radius: 11px;
+        border: 1px solid var(--hairline);
+        background: #fff;
+        padding: 8px 9px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-height: 62px;
+      }
+      .cell .dn {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .cell.out {
+        background: #fbfcfe;
+        border-color: #eef3f7;
+      }
+      .cell.out .dn {
+        color: var(--ink-disabled);
+        font-weight: 400;
+      }
+      .cell .tag {
+        margin-top: auto;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.2;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cell .tag .d {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        flex: none;
+      }
+      .cell.done {
+        background: var(--teal-subdued);
+        border-color: #bfeee9;
+      }
+      .cell.done .tag {
+        color: var(--on-teal);
+      }
+      .cell.done .d {
+        background: var(--teal);
+      }
+      .cell.planned {
+        background: var(--ocean-subdued);
+        border-color: #c4e3fb;
+      }
+      .cell.planned .tag {
+        color: var(--ocean-press);
+      }
+      .cell.planned .d {
+        background: var(--ocean);
+      }
+      .cell.missed {
+        background: var(--error-bg);
+        border-color: #f0cfcf;
+      }
+      .cell.missed .tag {
+        color: var(--error);
+      }
+      .cell.missed .d {
+        background: var(--error);
+      }
+      .cell.today {
+        box-shadow:
+          0 0 0 2px var(--ocean),
+          var(--shadow);
+        border-color: transparent;
+        z-index: 1;
+      }
+      .cell.today .dn {
+        color: var(--ocean);
+      }
+      .cell.pick {
+        box-shadow: 0 0 0 2px var(--teal);
+        border-color: transparent;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+      }
+      .legend .it {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+      .legend .it .d {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+      }
+
+      /* side panel within main */
+      .split {
+        display: grid;
+        grid-template-columns: 1.55fr 0.95fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 17px;
+        box-shadow: var(--shadow-sm);
+      }
+      .panel h3 {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin: 0 0 13px;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .panel h3 .mut {
+        color: var(--ink-mute);
+        font-weight: 500;
+      }
+      .sess {
+        display: flex;
+        gap: 11px;
+        padding: 11px;
+        border: 1px solid var(--hairline);
+        border-radius: 11px;
+        margin-bottom: 9px;
+        background: #fff;
+      }
+      .sess .date {
+        flex: none;
+        width: 46px;
+        text-align: center;
+        border-radius: 9px;
+        padding: 6px 0;
+        background: var(--canvas-soft);
+      }
+      .sess .date .d {
+        font-family: var(--display);
+        font-size: 19px;
+        line-height: 1;
+      }
+      .sess .date .m {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        letter-spacing: 0.06em;
+      }
+      .sess.is-today .date {
+        background: var(--ocean);
+        color: #fff;
+      }
+      .sess.is-today .date .m {
+        color: #d6ecfb;
+      }
+      .sess .meta b {
+        font-size: 13.5px;
+        font-weight: 600;
+        display: block;
+      }
+      .sess .meta span {
+        font-size: 12px;
+        color: var(--ink-mute);
+      }
+      .sess .meta .ex {
+        font-size: 12px;
+        color: var(--ink-2);
+        margin-top: 3px;
+      }
+
+      /* ---------- Session editor (headline) ---------- */
+      .editor {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+      .ed-card {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+      }
+      .ed-head {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        background: linear-gradient(180deg, #fbfdff, #fff);
+      }
+      .ed-head .t .k {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--teal);
+        text-transform: uppercase;
+      }
+      .ed-head .t h3 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 23px;
+        margin: 4px 0 2px;
+      }
+      .ed-head .t span {
+        font-size: 13px;
+        color: var(--ink-mute);
+      }
+      .ex-block {
+        padding: 6px 22px;
+      }
+      .ex-row {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .ex-row:last-child {
+        border-bottom: 0;
+      }
+      .ex-name {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 11px;
+      }
+      .ex-name b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .ex-name .scheme {
+        font-size: 12.5px;
+        color: var(--ink-mute);
+        font-weight: 500;
+      }
+      .ex-name .musc {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ocean);
+        background: var(--ocean-subdued);
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+      .set-head,
+      .set {
+        display: grid;
+        grid-template-columns: 54px 1fr 1fr 78px 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+      .set-head {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-mute);
+        padding: 0 2px 7px;
+      }
+      .set {
+        padding: 5px 2px;
+      }
+      .set .sn {
+        font-size: 12.5px;
+        color: var(--ink-mute);
+        font-weight: 600;
+      }
+      .inp {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--hairline-2);
+        border-radius: 9px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .inp .v {
+        flex: 1;
+        padding: 8px 11px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .inp .u {
+        font-size: 11.5px;
+        color: var(--ink-mute);
+        padding: 0 11px;
+        background: var(--canvas-soft);
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+      }
+      .inp.focus {
+        border-color: var(--ocean);
+        box-shadow: 0 0 0 3px rgba(14, 93, 143, 0.13);
+      }
+      .last {
+        font-size: 12.5px;
+        color: var(--ink-mute);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .last .num {
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+      .step {
+        display: flex;
+        gap: 6px;
+      }
+      .step .b {
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid var(--hairline);
+        background: #fff;
+        border-radius: 8px;
+        padding: 7px 9px;
+        color: var(--ocean);
+        white-space: nowrap;
+      }
+      .step .b.plus {
+        background: var(--ocean-subdued);
+        border-color: #c4e3fb;
+      }
+      .ed-foot {
+        padding: 16px 22px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fbfdff;
+      }
+      .ed-foot .hint {
+        font-size: 12.5px;
+        color: var(--ink-mute);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        border-radius: 22px;
+        overflow: hidden;
+        color: #fff;
+        padding: 64px 56px;
+        background:
+          radial-gradient(120% 140% at 88% -10%, #1aa7a0 0%, rgba(22, 184, 176, 0) 46%),
+          linear-gradient(135deg, #0b3554 0%, #0e5d8f 52%, #0a4e78 100%);
+        box-shadow: var(--shadow-lg);
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+      }
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero .kick {
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--teal-soft);
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        margin: 0 0 20px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--teal-soft);
+      }
+      .hero .lead {
+        font-size: 17px;
+        line-height: 1.6;
+        color: #d7e6f2;
+        max-width: 520px;
+        font-weight: 300;
+      }
+      .hero ul {
+        list-style: none;
+        padding: 0;
+        margin: 26px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .hero li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 14.5px;
+        color: #eaf3fb;
+      }
+      .hero li .tick {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(98, 227, 218, 0.18);
+        display: grid;
+        place-items: center;
+        margin-top: 1px;
+      }
+      .hero li .tick svg {
+        width: 13px;
+        height: 13px;
+        color: var(--teal-soft);
+      }
+      .hero li b {
+        font-weight: 600;
+        color: #fff;
+      }
+      .mini-cal {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 16px;
+        backdrop-filter: blur(6px);
+      }
+      .mini-cal .mt {
+        font-size: 12px;
+        font-weight: 600;
+        color: #cfe6f6;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+      .mc {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        color: #bcd4e6;
+        font-weight: 600;
+      }
+      .mc.p {
+        background: rgba(103, 184, 232, 0.5);
+        color: #fff;
+      }
+      .mc.d {
+        background: rgba(98, 227, 218, 0.55);
+        color: #04302d;
+      }
+      .mc.t {
+        box-shadow: 0 0 0 2px var(--teal-soft);
+      }
+
+      /* compare (target vs done) */
+      .cmp {
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      .cmp-card {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .cmp-head {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 12px;
+        padding: 15px 22px;
+        background: #fbfdff;
+        border-bottom: 1px solid var(--hairline);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-mute);
+      }
+      .cmp-head .tg {
+        color: var(--ocean);
+      }
+      .cmp-head .dn {
+        color: var(--success);
+      }
+      .cmp-row {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 12px;
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--hairline);
+        align-items: center;
+      }
+      .cmp-row:last-child {
+        border-bottom: 0;
+      }
+      .cmp-row .exn b {
+        font-size: 14px;
+        font-weight: 600;
+        display: block;
+      }
+      .cmp-row .exn span {
+        font-size: 12px;
+        color: var(--ink-mute);
+      }
+      .val {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .val .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .val.target {
+        color: var(--ink-2);
+      }
+      .delta {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-left: 8px;
+      }
+      .delta.up {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+      .delta.eq {
+        background: var(--canvas-soft);
+        color: var(--ink-mute);
+      }
+      .delta.dn {
+        background: var(--warning-bg);
+        color: var(--warning);
+      }
+
+      /* phones */
+      .phones {
+        display: flex;
+        gap: 42px;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .phone {
+        width: 300px;
+        flex: none;
+      }
+      .phone .cap {
+        text-align: center;
+        font-size: 13px;
+        color: var(--ink-2);
+        font-weight: 500;
+        margin-top: 16px;
+      }
+      .device {
+        border-radius: 42px;
+        background: #0d141b;
+        padding: 11px;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+      }
+      .device::before {
+        content: '';
+        position: absolute;
+        top: 13px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 108px;
+        height: 23px;
+        background: #0d141b;
+        border-radius: 0 0 16px 16px;
+        z-index: 3;
+      }
+      .screen {
+        border-radius: 32px;
+        overflow: hidden;
+        background: var(--bg);
+        height: 600px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .pstat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 22px 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .pscroll {
+        flex: 1;
+        overflow: hidden;
+        padding: 6px 16px 14px;
+      }
+      .ptop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 6px 2px 14px;
+      }
+      .ptop h4 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 21px;
+        margin: 0;
+      }
+      .ptop .av {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--ocean), var(--teal));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .pcal {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      .pcal .pm {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--ink);
+      }
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .pg {
+        aspect-ratio: 1;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--ink-2);
+        background: #fff;
+      }
+      .pg.muted {
+        color: var(--ink-disabled);
+      }
+      .pg.p {
+        background: var(--ocean-subdued);
+        color: var(--ocean-press);
+      }
+      .pg.d {
+        background: var(--teal-subdued);
+        color: var(--on-teal);
+      }
+      .pg.m {
+        background: var(--error-bg);
+        color: var(--error);
+      }
+      .pg.t {
+        box-shadow: inset 0 0 0 2px var(--ocean);
+        color: var(--ocean);
+      }
+      .pcard {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: var(--shadow-sm);
+        margin-top: 12px;
+      }
+      .pcard .lab {
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+        margin-bottom: 4px;
+      }
+      .pcard h5 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 2px;
+      }
+      .pcard .dt {
+        font-size: 12px;
+        color: var(--ink-mute);
+        margin-bottom: 11px;
+      }
+      .pex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 0;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+      }
+      .pex:first-of-type {
+        border-top: 0;
+      }
+      .pex b {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .pex .w {
+        font-weight: 600;
+        color: var(--ocean);
+        font-variant-numeric: tabular-nums;
+      }
+      .pstart {
+        margin-top: 13px;
+        text-align: center;
+        background: var(--ocean);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 12px;
+        border-radius: 999px;
+        box-shadow: 0 8px 18px -8px rgba(14, 93, 143, 0.6);
+      }
+      .pnav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 11px 8px 16px;
+        background: #fff;
+        border-top: 1px solid var(--hairline);
+      }
+      .pnav .ni {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 9.5px;
+        font-weight: 600;
+        color: var(--ink-disabled);
+      }
+      .pnav .ni svg {
+        width: 21px;
+        height: 21px;
+      }
+      .pnav .ni.on {
+        color: var(--ocean);
+      }
+
+      .footnote {
+        text-align: center;
+        color: var(--ink-mute);
+        font-size: 12.5px;
+        margin-top: 26px;
+      }
+      .footnote b {
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .mini-cal {
+          display: none;
+        }
+        .hero {
+          padding: 40px 28px;
+        }
+        .set-head,
+        .set {
+          grid-template-columns: 40px 1fr 1fr;
+        }
+        .set-head .h-last,
+        .set .c-last,
+        .set-head .h-step,
+        .set .c-step {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            >
+              <path d="M6.5 6.5l11 11M4 9l-1.5 1.5M20 15l1.5-1.5M9 4L7.5 5.5M15 20l-1.5-1.5" />
+              <path d="M7.5 5.5l11 11M5.5 7.5l11 11" />
+            </svg>
+          </span>
+          <div>
+            <b>MyFitnessGoals</b>
+            <div class="sub">Training Calendar &amp; Target Weights</div>
+          </div>
+          <span class="concept-badge">Concept preview</span>
+        </div>
+        <nav class="scenes" id="scenes"></nav>
+        <div class="controls">
+          <button class="nav-btn" id="prev" aria-label="Previous">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <span class="counter num" id="counter">1 / 8</span>
+          <button class="nav-btn" id="next" aria-label="Next">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <!-- 1 · THE IDEA -->
+        <section class="scene active" data-label="The idea">
+          <div class="hero">
+            <div class="hero-grid">
+              <div>
+                <div class="kick">A new way to coach</div>
+                <h1>
+                  Plan every workout on a&nbsp;<em>calendar</em>. Set the&nbsp;<em>exact weights</em
+                  >.
+                </h1>
+                <p class="lead">
+                  Trainers map out each client's training days and prescribe the weight for every
+                  lift. Clients just open the app and see what to train, when — and exactly how
+                  heavy.
+                </p>
+                <ul class="stagger">
+                  <li>
+                    <span class="tick"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20 6L9 17l-5-5" /></svg></span
+                    ><span
+                      ><b>The trainer</b> schedules workouts by date and sets target weights for the
+                      next session in seconds.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tick"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20 6L9 17l-5-5" /></svg></span
+                    ><span
+                      ><b>The client</b> always knows their training days and the weights to hit —
+                      no guesswork, no messaging back and forth.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tick"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20 6L9 17l-5-5" /></svg></span
+                    ><span
+                      ><b>Both</b> see progress at a glance — what was planned vs. what was actually
+                      lifted.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="mini-cal" aria-hidden="true">
+                <div class="mt"><span>June 2026</span><span>Marko H.</span></div>
+                <div class="mini-grid">
+                  <div class="mc d">1</div>
+                  <div class="mc">2</div>
+                  <div class="mc d">3</div>
+                  <div class="mc">4</div>
+                  <div class="mc m">5</div>
+                  <div class="mc">6</div>
+                  <div class="mc">7</div>
+                  <div class="mc d">8</div>
+                  <div class="mc">9</div>
+                  <div class="mc p t">10</div>
+                  <div class="mc">11</div>
+                  <div class="mc p">12</div>
+                  <div class="mc">13</div>
+                  <div class="mc">14</div>
+                  <div class="mc p">15</div>
+                  <div class="mc">16</div>
+                  <div class="mc p">17</div>
+                  <div class="mc">18</div>
+                  <div class="mc p">19</div>
+                  <div class="mc">20</div>
+                  <div class="mc">21</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="footnote">
+            Use the arrows or the tabs above to walk through the experience — first the
+            <b>trainer's side</b>, then the <b>client's</b>.
+          </p>
+        </section>
+
+        <!-- 2 · TRAINER CALENDAR -->
+        <section class="scene" data-label="Trainer · Calendar">
+          <div class="scene-head">
+            <div class="eyebrow">
+              <span class="step">Trainer · 01</span> — The client's training calendar
+            </div>
+            <h2>See exactly when each client trains</h2>
+            <p>
+              Every client gets their own calendar. At a glance the trainer sees done sessions,
+              what's coming up, and anything that was missed.
+            </p>
+          </div>
+          <div class="frame stagger">
+            <div class="frame-bar">
+              <div class="tl"><i></i><i></i><i></i></div>
+              <div class="url">app.myfitnessgoals.com/clients/marko/calendar</div>
+            </div>
+            <div class="app">
+              <aside class="sidebar">
+                <div class="side-brand">
+                  <span class="logo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M6.5 6.5l11 11M4 9l-1.5 1.5M20 15l1.5-1.5" /></svg></span
+                  ><b>MyFitnessGoals</b>
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
+                  >Dashboard
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 00-3-3.87" /></svg
+                  >Clients
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M6.5 6.5l11 11M4 9l-1.5 1.5M20 15l1.5-1.5" /></svg
+                  >Routines
+                </div>
+                <div class="nav-item active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" /></svg
+                  >Calendar
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg
+                  >Messages
+                </div>
+                <div class="side-foot">
+                  <span class="avatar">AK</span>
+                  <div class="who"><b>Ana Kovač</b><span>Coach</span></div>
+                </div>
+              </aside>
+              <div class="main">
+                <div class="page-head">
+                  <div>
+                    <h1>Marko's calendar</h1>
+                    <div class="crumb">Plan: <b>Push / Pull / Legs</b> · 3× per week</div>
+                  </div>
+                  <span class="pill primary"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M12 5v14M5 12h14" /></svg
+                    >Schedule workouts</span
+                  >
+                </div>
+                <div class="calwrap">
+                  <div class="cal-top">
+                    <span class="mon">June 2026</span>
+                    <div class="seg">
+                      <span class="on">Month</span><span>Week</span><span>List</span>
+                    </div>
+                  </div>
+                  <div class="dow">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+                    ><span>Sat</span><span>Sun</span>
+                  </div>
+                  <div class="grid">
+                    <div class="cell done">
+                      <span class="dn">1</span
+                      ><span class="tag"><span class="d"></span>Push · done</span>
+                    </div>
+                    <div class="cell"><span class="dn">2</span></div>
+                    <div class="cell done">
+                      <span class="dn">3</span
+                      ><span class="tag"><span class="d"></span>Pull · done</span>
+                    </div>
+                    <div class="cell"><span class="dn">4</span></div>
+                    <div class="cell missed">
+                      <span class="dn">5</span
+                      ><span class="tag"><span class="d"></span>Legs · missed</span>
+                    </div>
+                    <div class="cell"><span class="dn">6</span></div>
+                    <div class="cell"><span class="dn">7</span></div>
+
+                    <div class="cell done">
+                      <span class="dn">8</span
+                      ><span class="tag"><span class="d"></span>Push · done</span>
+                    </div>
+                    <div class="cell"><span class="dn">9</span></div>
+                    <div class="cell today planned">
+                      <span class="dn">10</span
+                      ><span class="tag"><span class="d"></span>Pull · today</span>
+                    </div>
+                    <div class="cell"><span class="dn">11</span></div>
+                    <div class="cell planned">
+                      <span class="dn">12</span><span class="tag"><span class="d"></span>Legs</span>
+                    </div>
+                    <div class="cell"><span class="dn">13</span></div>
+                    <div class="cell"><span class="dn">14</span></div>
+
+                    <div class="cell planned">
+                      <span class="dn">15</span><span class="tag"><span class="d"></span>Push</span>
+                    </div>
+                    <div class="cell"><span class="dn">16</span></div>
+                    <div class="cell planned">
+                      <span class="dn">17</span><span class="tag"><span class="d"></span>Pull</span>
+                    </div>
+                    <div class="cell"><span class="dn">18</span></div>
+                    <div class="cell planned">
+                      <span class="dn">19</span><span class="tag"><span class="d"></span>Legs</span>
+                    </div>
+                    <div class="cell"><span class="dn">20</span></div>
+                    <div class="cell"><span class="dn">21</span></div>
+                  </div>
+                  <div class="legend">
+                    <div class="it">
+                      <span class="d" style="background: var(--teal)"></span>Completed
+                    </div>
+                    <div class="it">
+                      <span class="d" style="background: var(--ocean)"></span>Planned
+                    </div>
+                    <div class="it">
+                      <span class="d" style="background: var(--error)"></span>Missed
+                    </div>
+                    <div class="it">
+                      <span class="d" style="background: var(--ink)"></span>Today
+                    </div>
+                    <div class="it">
+                      <span class="d" style="background: var(--hairline-2)"></span>Rest day
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 · SCHEDULE A ROUTINE -->
+        <section class="scene" data-label="Trainer · Schedule">
+          <div class="scene-head">
+            <div class="eyebrow"><span class="step">Trainer · 02</span> — Schedule a routine</div>
+            <h2>Fill a whole month in one step</h2>
+            <p>
+              Pick a routine, a start date, and which days of the week — the calendar fills itself
+              in. No placing workouts one day at a time.
+            </p>
+          </div>
+          <div class="editor stagger">
+            <div class="ed-card">
+              <div class="ed-head">
+                <div class="t">
+                  <div class="k">Schedule workouts for Marko</div>
+                  <h3>Push / Pull / Legs</h3>
+                  <span>Add this plan to the calendar automatically</span>
+                </div>
+                <span class="pill ghost">Cancel</span>
+              </div>
+              <div style="padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+                <div class="panel" style="box-shadow: none">
+                  <h3>Which routine</h3>
+                  <div
+                    class="sess"
+                    style="border-color: var(--ocean); background: var(--ocean-subdued)"
+                  >
+                    <div class="date" style="background: #fff">
+                      <div class="d" style="color: var(--ocean)">3×</div>
+                      <div class="m">/wk</div>
+                    </div>
+                    <div class="meta">
+                      <b>Push / Pull / Legs</b><span>3 workouts · 18 exercises</span>
+                      <div class="ex">Push · Pull · Legs rotation</div>
+                    </div>
+                  </div>
+                  <div class="sess">
+                    <div class="date">
+                      <div class="d">A</div>
+                      <div class="m">upper</div>
+                    </div>
+                    <div class="meta">
+                      <b>Upper / Lower</b><span>2 workouts · 12 exercises</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel" style="box-shadow: none">
+                  <h3>When</h3>
+                  <div style="display: flex; flex-direction: column; gap: 14px">
+                    <div>
+                      <div
+                        style="
+                          font-size: 12px;
+                          font-weight: 600;
+                          color: var(--ink-mute);
+                          margin-bottom: 6px;
+                        "
+                      >
+                        START DATE
+                      </div>
+                      <div class="inp" style="max-width: 220px">
+                        <span class="v">Monday, June 1</span><span class="u">📅</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 12px;
+                          font-weight: 600;
+                          color: var(--ink-mute);
+                          margin-bottom: 6px;
+                        "
+                      >
+                        TRAINING DAYS
+                      </div>
+                      <div style="display: flex; gap: 7px; flex-wrap: wrap">
+                        <span class="chip planned" style="padding: 7px 14px">Mon</span>
+                        <span class="chip rest" style="padding: 7px 14px">Tue</span>
+                        <span class="chip planned" style="padding: 7px 14px">Wed</span>
+                        <span class="chip rest" style="padding: 7px 14px">Thu</span>
+                        <span class="chip planned" style="padding: 7px 14px">Fri</span>
+                        <span class="chip rest" style="padding: 7px 14px">Sat</span>
+                        <span class="chip rest" style="padding: 7px 14px">Sun</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 12px;
+                          font-weight: 600;
+                          color: var(--ink-mute);
+                          margin-bottom: 6px;
+                        "
+                      >
+                        FOR HOW LONG
+                      </div>
+                      <div class="inp" style="max-width: 220px">
+                        <span class="v">4 weeks</span><span class="u">12 sessions</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ed-foot">
+                <span class="hint"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--ocean)"
+                    stroke-width="2"
+                    width="16"
+                    height="16"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4M12 8h.01" /></svg
+                  >This will add <b style="color: var(--ink); margin: 0 4px">12 workouts</b> to
+                  Marko's calendar — June 1 to June 26.</span
+                >
+                <span class="pill primary lg"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M20 6L9 17l-5-5" /></svg
+                  >Add to calendar</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 · SET VALUES FOR NEXT WORKOUT (HEADLINE) -->
+        <section class="scene" data-label="Trainer · Targets ★">
+          <div class="scene-head">
+            <div class="eyebrow">
+              <span class="step">Trainer · 03</span> — Set the next workout's weights
+            </div>
+            <h2>Dial in the weights for the next session</h2>
+            <p>
+              Open any upcoming workout and set the target weight for each lift. Last session's
+              numbers are right there, with one-tap bumps — so updating a client takes seconds.
+            </p>
+          </div>
+          <div class="editor stagger">
+            <div class="ed-card">
+              <div class="ed-head">
+                <div class="t">
+                  <div class="k">Wednesday, June 10 · Upcoming</div>
+                  <h3>Pull Day</h3>
+                  <span>Marko Horvat · Target weights for this session</span>
+                </div>
+                <span class="pill ghost"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M3 12a9 9 0 109-9" />
+                    <path d="M3 5v4h4" /></svg
+                  >Copy last session</span
+                >
+              </div>
+              <div class="ex-block">
+                <div class="ex-row">
+                  <div class="ex-name">
+                    <b>Deadlift</b><span class="scheme num">3 sets × 5 reps</span
+                    ><span class="musc">Back</span>
+                  </div>
+                  <div class="set-head">
+                    <span>Set</span><span>Target weight</span><span>Reps</span
+                    ><span class="h-rpe">Effort</span><span class="h-last">Last time</span>
+                  </div>
+                  <div class="set">
+                    <span class="sn">1</span>
+                    <div class="inp focus">
+                      <span class="v num">120</span><span class="u">kg</span>
+                    </div>
+                    <div class="inp"><span class="v num">5</span><span class="u">reps</span></div>
+                    <div class="inp"><span class="v num">8</span><span class="u">RPE</span></div>
+                    <div class="c-last">
+                      <span class="last">was <span class="num">115 kg × 5</span></span>
+                    </div>
+                  </div>
+                  <div class="set" style="margin-top: 8px">
+                    <span class="sn">2–3</span>
+                    <div class="inp"><span class="v num">120</span><span class="u">kg</span></div>
+                    <div class="inp"><span class="v num">5</span><span class="u">reps</span></div>
+                    <div class="inp"><span class="v num">8</span><span class="u">RPE</span></div>
+                    <div class="c-step step">
+                      <span class="b">−2.5</span><span class="b plus">+2.5 kg</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ex-row">
+                  <div class="ex-name">
+                    <b>Barbell Row</b><span class="scheme num">4 sets × 8 reps</span
+                    ><span class="musc">Back</span>
+                  </div>
+                  <div class="set">
+                    <span class="sn">All</span>
+                    <div class="inp"><span class="v num">70</span><span class="u">kg</span></div>
+                    <div class="inp"><span class="v num">8</span><span class="u">reps</span></div>
+                    <div class="inp"><span class="v num">7</span><span class="u">RPE</span></div>
+                    <div class="c-last">
+                      <span class="last">was <span class="num">67.5 kg × 8</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ex-row">
+                  <div class="ex-name">
+                    <b>Lat Pulldown</b><span class="scheme num">3 sets × 12 reps</span
+                    ><span class="musc">Back</span>
+                  </div>
+                  <div class="set">
+                    <span class="sn">All</span>
+                    <div class="inp"><span class="v num">59</span><span class="u">kg</span></div>
+                    <div class="inp"><span class="v num">12</span><span class="u">reps</span></div>
+                    <div class="inp"><span class="v num">8</span><span class="u">RPE</span></div>
+                    <div class="c-step step">
+                      <span class="b">−2.5</span><span class="b plus">+2.5 kg</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ex-row">
+                  <div class="ex-name">
+                    <b>Face Pull</b><span class="scheme num">3 sets × 15 reps</span
+                    ><span class="musc">Rear delts</span>
+                  </div>
+                  <div class="set">
+                    <span class="sn">All</span>
+                    <div class="inp"><span class="v num">22</span><span class="u">kg</span></div>
+                    <div class="inp"><span class="v num">15</span><span class="u">reps</span></div>
+                    <div class="inp"><span class="v num">7</span><span class="u">RPE</span></div>
+                    <div class="c-last">
+                      <span class="last">was <span class="num">22 kg × 15</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ed-foot">
+                <span class="hint"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--teal)"
+                    stroke-width="2"
+                    width="16"
+                    height="16"
+                  >
+                    <path d="M13 2L3 14h7l-1 8 10-12h-7z" /></svg
+                  >Marko sees these weights instantly in his app.</span
+                >
+                <span class="pill primary lg">Save targets</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 · CLIENT CALENDAR -->
+        <section class="scene" data-label="Client · Calendar">
+          <div class="scene-head">
+            <div class="eyebrow"><span class="step">Client · 01</span> — The client's view</div>
+            <h2>Marko opens the app and knows his week</h2>
+            <p>
+              The client sees the same calendar — their training days, what's done, and what's
+              coming up next.
+            </p>
+          </div>
+          <div class="frame stagger">
+            <div class="frame-bar">
+              <div class="tl"><i></i><i></i><i></i></div>
+              <div class="url">app.myfitnessgoals.com/my-calendar</div>
+            </div>
+            <div class="app">
+              <aside class="sidebar">
+                <div class="side-brand">
+                  <span class="logo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M6.5 6.5l11 11M4 9l-1.5 1.5M20 15l1.5-1.5" /></svg></span
+                  ><b>MyFitnessGoals</b>
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    <path d="M9 22V12h6v10" /></svg
+                  >Home
+                </div>
+                <div class="nav-item active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" /></svg
+                  >My calendar
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M6.5 6.5l11 11M4 9l-1.5 1.5M20 15l1.5-1.5" /></svg
+                  >My routines
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 3v18h18" />
+                    <path d="M7 14l4-4 3 3 5-6" /></svg
+                  >Progress
+                </div>
+                <div class="nav-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg
+                  >Messages
+                </div>
+                <div class="side-foot">
+                  <span class="avatar">MH</span>
+                  <div class="who"><b>Marko Horvat</b><span>Coached by Ana</span></div>
+                </div>
+              </aside>
+              <div class="main">
+                <div class="page-head">
+                  <div>
+                    <h1>My calendar</h1>
+                    <div class="crumb">Next up: <b>Pull Day · today</b></div>
+                  </div>
+                </div>
+                <div class="split">
+                  <div class="calwrap">
+                    <div class="cal-top">
+                      <span class="mon">June 2026</span>
+                      <div class="seg"><span class="on">Month</span><span>List</span></div>
+                    </div>
+                    <div class="dow">
+                      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+                      ><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                    <div class="grid">
+                      <div class="cell done">
+                        <span class="dn">1</span
+                        ><span class="tag"><span class="d"></span>Push</span>
+                      </div>
+                      <div class="cell"><span class="dn">2</span></div>
+                      <div class="cell done">
+                        <span class="dn">3</span
+                        ><span class="tag"><span class="d"></span>Pull</span>
+                      </div>
+                      <div class="cell"><span class="dn">4</span></div>
+                      <div class="cell missed">
+                        <span class="dn">5</span
+                        ><span class="tag"><span class="d"></span>Legs</span>
+                      </div>
+                      <div class="cell"><span class="dn">6</span></div>
+                      <div class="cell"><span class="dn">7</span></div>
+                      <div class="cell done">
+                        <span class="dn">8</span
+                        ><span class="tag"><span class="d"></span>Push</span>
+                      </div>
+                      <div class="cell"><span class="dn">9</span></div>
+                      <div class="cell today planned">
+                        <span class="dn">10</span
+                        ><span class="tag"><span class="d"></span>Pull</span>
+                      </div>
+                      <div class="cell"><span class="dn">11</span></div>
+                      <div class="cell planned">
+                        <span class="dn">12</span
+                        ><span class="tag"><span class="d"></span>Legs</span>
+                      </div>
+                      <div class="cell"><span class="dn">13</span></div>
+                      <div class="cell"><span class="dn">14</span></div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <h3>Coming up</h3>
+                    <div class="sess is-today">
+                      <div class="date">
+                        <div class="d">10</div>
+                        <div class="m">Jun</div>
+                      </div>
+                      <div class="meta">
+                        <b>Pull Day</b><span>Today</span>
+                        <div class="ex">Deadlift · Rows · Pulldown +1</div>
+                      </div>
+                    </div>
+                    <div class="sess">
+                      <div class="date">
+                        <div class="d">12</div>
+                        <div class="m">Jun</div>
+                      </div>
+                      <div class="meta">
+                        <b>Legs Day</b><span>Friday</span>
+                        <div class="ex">Squat · RDL · Leg Press +1</div>
+                      </div>
+                    </div>
+                    <div class="sess">
+                      <div class="date">
+                        <div class="d">15</div>
+                        <div class="m">Jun</div>
+                      </div>
+                      <div class="meta">
+                        <b>Push Day</b><span>Monday</span>
+                        <div class="ex">Bench · OHP · Incline +2</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 · TODAY'S WORKOUT -->
+        <section class="scene" data-label="Client · Today">
+          <div class="scene-head">
+            <div class="eyebrow"><span class="step">Client · 02</span> — Today's workout</div>
+            <h2>Exactly what to lift, and how heavy</h2>
+            <p>
+              Tap today's session and every exercise shows the target weight the trainer set. Hit
+              "Start" and log it set by set.
+            </p>
+          </div>
+          <div class="editor stagger">
+            <div class="ed-card">
+              <div class="ed-head">
+                <div class="t">
+                  <div class="k">Today · Wednesday, June 10</div>
+                  <h3>Pull Day</h3>
+                  <span>Set by your coach, Ana</span>
+                </div>
+                <span class="pill teal"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M5 3l14 9-14 9z" /></svg
+                  >Start workout</span
+                >
+              </div>
+              <div class="ex-block">
+                <div class="ex-row">
+                  <div class="ex-name"><b>Deadlift</b><span class="scheme">Target</span></div>
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <span style="font-size: 13px; color: var(--ink-2)">3 sets × 5 reps</span
+                    ><span class="val" style="font-size: 18px; color: var(--ocean)"
+                      ><span class="num">120</span> kg
+                      <span style="color: var(--ink-mute); font-size: 13px; font-weight: 500"
+                        >· RPE 8</span
+                      ></span
+                    >
+                  </div>
+                </div>
+                <div class="ex-row">
+                  <div class="ex-name"><b>Barbell Row</b><span class="scheme">Target</span></div>
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <span style="font-size: 13px; color: var(--ink-2)">4 sets × 8 reps</span
+                    ><span class="val" style="font-size: 18px; color: var(--ocean)"
+                      ><span class="num">70</span> kg</span
+                    >
+                  </div>
+                </div>
+                <div class="ex-row">
+                  <div class="ex-name"><b>Lat Pulldown</b><span class="scheme">Target</span></div>
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <span style="font-size: 13px; color: var(--ink-2)">3 sets × 12 reps</span
+                    ><span class="val" style="font-size: 18px; color: var(--ocean)"
+                      ><span class="num">59</span> kg</span
+                    >
+                  </div>
+                </div>
+                <div class="ex-row">
+                  <div class="ex-name"><b>Face Pull</b><span class="scheme">Target</span></div>
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <span style="font-size: 13px; color: var(--ink-2)">3 sets × 15 reps</span
+                    ><span class="val" style="font-size: 18px; color: var(--ocean)"
+                      ><span class="num">22</span> kg</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="ed-foot">
+                <span class="hint"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--ink-mute)"
+                    stroke-width="2"
+                    width="16"
+                    height="16"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" /></svg
+                  >Estimated 45 min · 4 exercises</span
+                >
+                <span class="pill primary lg"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M5 3l14 9-14 9z" /></svg
+                  >Start workout</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 · TARGET VS DONE -->
+        <section class="scene" data-label="Client · Progress">
+          <div class="scene-head">
+            <div class="eyebrow"><span class="step">Client · 03</span> — Planned vs. done</div>
+            <h2>See the progress, every session</h2>
+            <p>
+              After a workout, the target and what was actually lifted sit side by side — so
+              improvements are obvious for both the client and the coach.
+            </p>
+          </div>
+          <div class="cmp stagger">
+            <div class="cmp-card">
+              <div class="cmp-head">
+                <span>Exercise</span><span class="tg">Target</span
+                ><span class="dn">You lifted</span>
+              </div>
+              <div class="cmp-row">
+                <div class="exn"><b>Deadlift</b><span>3 × 5</span></div>
+                <div class="val target"><span class="num">120</span> kg</div>
+                <div class="val">
+                  <span class="num">122.5</span> kg<span class="delta up">▲ +2.5</span>
+                </div>
+              </div>
+              <div class="cmp-row">
+                <div class="exn"><b>Barbell Row</b><span>4 × 8</span></div>
+                <div class="val target"><span class="num">70</span> kg</div>
+                <div class="val">
+                  <span class="num">70</span> kg<span class="delta eq">on target</span>
+                </div>
+              </div>
+              <div class="cmp-row">
+                <div class="exn"><b>Lat Pulldown</b><span>3 × 12</span></div>
+                <div class="val target"><span class="num">59</span> kg</div>
+                <div class="val">
+                  <span class="num">59</span> kg<span class="delta up">▲ RPE 7</span>
+                </div>
+              </div>
+              <div class="cmp-row">
+                <div class="exn"><b>Face Pull</b><span>3 × 15</span></div>
+                <div class="val target"><span class="num">22</span> kg</div>
+                <div class="val">
+                  <span class="num">22</span> kg<span class="delta dn">13 of 15 reps</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap">
+              <div class="panel" style="flex: 1; min-width: 200px">
+                <h3>Total lifted</h3>
+                <div style="font-family: var(--display); font-size: 30px; color: var(--ocean)">
+                  <span class="num">6,420</span>
+                  <span style="font-size: 15px; color: var(--ink-mute)">kg</span>
+                </div>
+                <div
+                  style="
+                    font-size: 12.5px;
+                    color: var(--success);
+                    font-weight: 600;
+                    margin-top: 4px;
+                  "
+                >
+                  ▲ 4% vs. last Pull day
+                </div>
+              </div>
+              <div class="panel" style="flex: 1; min-width: 200px">
+                <h3>On-target rate</h3>
+                <div style="font-family: var(--display); font-size: 30px; color: var(--teal)">
+                  <span class="num">94</span><span style="font-size: 18px">%</span>
+                </div>
+                <div
+                  style="
+                    font-size: 12.5px;
+                    color: var(--ink-mute);
+                    font-weight: 500;
+                    margin-top: 4px;
+                  "
+                >
+                  Hit or beat target on 15 / 16 sets
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8 · MOBILE -->
+        <section class="scene" data-label="On mobile">
+          <div class="scene-head">
+            <div class="eyebrow"><span class="step">Everywhere</span> — On the phone too</div>
+            <h2>The same experience in the mobile app</h2>
+            <p>
+              Clients carry their calendar and target weights into the gym — on iPhone and Android.
+            </p>
+          </div>
+          <div class="phones stagger">
+            <div class="phone">
+              <div class="device">
+                <div class="screen">
+                  <div class="pstat"><span class="num">9:41</span><span>●●● ▣</span></div>
+                  <div class="pscroll">
+                    <div class="ptop">
+                      <h4>My calendar</h4>
+                      <span class="av">MH</span>
+                    </div>
+                    <div class="pcal">
+                      <div class="pm">
+                        <span>June 2026</span
+                        ><span style="color: var(--ink-mute); font-weight: 500">‹ ›</span>
+                      </div>
+                      <div class="pgrid" style="margin-bottom: 6px">
+                        <span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >M</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >T</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >W</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >T</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >F</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >S</span
+                        ><span
+                          style="
+                            font-size: 9px;
+                            color: var(--ink-mute);
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                          >S</span
+                        >
+                      </div>
+                      <div class="pgrid">
+                        <div class="pg d">1</div>
+                        <div class="pg">2</div>
+                        <div class="pg d">3</div>
+                        <div class="pg">4</div>
+                        <div class="pg m">5</div>
+                        <div class="pg muted">6</div>
+                        <div class="pg muted">7</div>
+                        <div class="pg d">8</div>
+                        <div class="pg">9</div>
+                        <div class="pg p t">10</div>
+                        <div class="pg">11</div>
+                        <div class="pg p">12</div>
+                        <div class="pg muted">13</div>
+                        <div class="pg muted">14</div>
+                        <div class="pg p">15</div>
+                        <div class="pg">16</div>
+                        <div class="pg p">17</div>
+                        <div class="pg">18</div>
+                        <div class="pg p">19</div>
+                        <div class="pg muted">20</div>
+                        <div class="pg muted">21</div>
+                      </div>
+                    </div>
+                    <div class="pcard">
+                      <div class="lab">Today · Jun 10</div>
+                      <h5>Pull Day</h5>
+                      <div class="dt">4 exercises · ~45 min</div>
+                      <div class="pex"><b>Deadlift · 3×5</b><span class="w">120 kg</span></div>
+                      <div class="pex"><b>Barbell Row · 4×8</b><span class="w">70 kg</span></div>
+                      <div class="pex"><b>Lat Pulldown · 3×12</b><span class="w">59 kg</span></div>
+                      <div class="pstart">Start workout</div>
+                    </div>
+                  </div>
+                  <div class="pnav">
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></svg
+                      >Home
+                    </div>
+                    <div class="ni on">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" /></svg
+                      >Calendar
+                    </div>
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 3v18h18" />
+                        <path d="M7 14l4-4 3 3 5-6" /></svg
+                      >Progress
+                    </div>
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg
+                      >Chat
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cap">The week, at a glance</div>
+            </div>
+
+            <div class="phone">
+              <div class="device">
+                <div class="screen">
+                  <div class="pstat"><span class="num">9:41</span><span>●●● ▣</span></div>
+                  <div class="pscroll">
+                    <div class="ptop">
+                      <h4>Pull Day</h4>
+                      <span class="av">MH</span>
+                    </div>
+                    <div style="font-size: 12.5px; color: var(--ink-mute); margin: -8px 2px 12px">
+                      Today · set by coach Ana
+                    </div>
+                    <div class="pcard" style="margin-top: 0">
+                      <div class="lab">Target weights</div>
+                      <div class="pex">
+                        <b
+                          >Deadlift<br /><span
+                            style="font-size: 11px; color: var(--ink-mute); font-weight: 500"
+                            >3 sets × 5 · RPE 8</span
+                          ></b
+                        ><span class="w" style="font-size: 16px">120 kg</span>
+                      </div>
+                      <div class="pex">
+                        <b
+                          >Barbell Row<br /><span
+                            style="font-size: 11px; color: var(--ink-mute); font-weight: 500"
+                            >4 sets × 8</span
+                          ></b
+                        ><span class="w" style="font-size: 16px">70 kg</span>
+                      </div>
+                      <div class="pex">
+                        <b
+                          >Lat Pulldown<br /><span
+                            style="font-size: 11px; color: var(--ink-mute); font-weight: 500"
+                            >3 sets × 12</span
+                          ></b
+                        ><span class="w" style="font-size: 16px">59 kg</span>
+                      </div>
+                      <div class="pex">
+                        <b
+                          >Face Pull<br /><span
+                            style="font-size: 11px; color: var(--ink-mute); font-weight: 500"
+                            >3 sets × 15</span
+                          ></b
+                        ><span class="w" style="font-size: 16px">22 kg</span>
+                      </div>
+                      <div class="pstart">Start workout</div>
+                    </div>
+                    <div
+                      style="
+                        text-align: center;
+                        font-size: 11.5px;
+                        color: var(--ink-mute);
+                        margin-top: 12px;
+                      "
+                    >
+                      Log each set as you go →
+                    </div>
+                  </div>
+                  <div class="pnav">
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></svg
+                      >Home
+                    </div>
+                    <div class="ni on">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" /></svg
+                      >Calendar
+                    </div>
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 3v18h18" />
+                        <path d="M7 14l4-4 3 3 5-6" /></svg
+                      >Progress
+                    </div>
+                    <div class="ni">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg
+                      >Chat
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cap">Target weights in your pocket</div>
+            </div>
+          </div>
+          <p class="footnote">
+            That's the concept — a shared <b>training calendar</b> with <b>target weights</b>, from
+            planning to the gym floor.
+          </p>
+        </section>
+      </main>
+
+      <footer class="progress"><span class="bar" id="bar" style="width: 12.5%"></span></footer>
+    </div>
+
+    <script>
+      const scenes = Array.from(document.querySelectorAll('.scene'));
+      const navWrap = document.getElementById('scenes');
+      const counter = document.getElementById('counter');
+      const bar = document.getElementById('bar');
+      let i = 0;
+
+      scenes.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.className = 'scene-tab' + (idx === 0 ? ' active' : '');
+        b.innerHTML = '<span class="dot"></span>' + s.dataset.label;
+        b.addEventListener('click', () => go(idx));
+        navWrap.appendChild(b);
+      });
+      const tabs = Array.from(navWrap.children);
+
+      function go(n) {
+        i = Math.max(0, Math.min(scenes.length - 1, n));
+        scenes.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        tabs.forEach((t, idx) => t.classList.toggle('active', idx === i));
+        counter.textContent = i + 1 + ' / ' + scenes.length;
+        bar.style.width = ((i + 1) / scenes.length) * 100 + '%';
+        // re-trigger stagger animation
+        const active = scenes[i].querySelector('.stagger');
+        if (active) {
+          active.querySelectorAll(':scope > *').forEach((el) => {
+            el.style.animation = 'none';
+            el.offsetHeight;
+            el.style.animation = '';
+          });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      }
+      document.getElementById('prev').addEventListener('click', () => go(i - 1));
+      document.getElementById('next').addEventListener('click', () => go(i + 1));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') go(i + 1);
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1);
+      });
+    </script>
+  </body>
+</html>

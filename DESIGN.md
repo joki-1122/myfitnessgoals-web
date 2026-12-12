@@ -1,12 +1,12 @@
 ---
 version: alpha
 name: MyFitnessGoals Design System
-description: A Stripe-inspired design language adapted for MyFitnessGoals — using the app's signature deep ocean blue primary, a teal accent, and the existing Geist/DM Serif Display type stack. Retains Stripe's weight-300 editorial elegance, tight-radius pill buttons, near-white card surfaces, and structured data density, but swaps the purple-indigo palette for the brand's ocean-blue and teal fitness identity.
+description: The MyFitnessGoals design language, using the app's signature deep ocean blue primary, a teal accent, and the existing Geist/DM Serif Display type stack. It pairs weight-300 editorial type, tight-radius pill buttons, near-white card surfaces and structured data density with the brand's ocean-blue and teal fitness identity.
 ---
 
 ## Overview
 
-This design system draws inspiration from Stripe's clean, data-dense aesthetic — editorial-density display type at thin weights, structured card layouts, pill CTAs, and generous whitespace — but is grounded in MyFitnessGoals' own color identity. The deep ocean blue (`#0e5d8f`) serves as the primary CTA and brand anchor, while the teal accent (`#16b8b0`) provides a vibrant secondary energy appropriate for a fitness platform. The dark-mode shell uses the app's deep blue-black (`#0d141b`) for a sophisticated dashboard experience.
+This design system is clean and data-dense — editorial-density display type at thin weights, structured card layouts, pill CTAs, and generous whitespace — grounded in MyFitnessGoals' own color identity. The deep ocean blue (`#0e5d8f`) serves as the primary CTA and brand anchor, while the teal accent (`#16b8b0`) provides a vibrant secondary energy appropriate for a fitness platform. The dark-mode shell uses the app's deep blue-black (`#0d141b`) for a sophisticated dashboard experience.
 
 **Key Principles:**
 
@@ -14,9 +14,9 @@ This design system draws inspiration from Stripe's clean, data-dense aesthetic �
 - **Teal is the energy accent.** `#16b8b0` adds fitness vitality as a secondary highlight, chart color, and interactive state.
 - **Thin weight typography** — display tiers at weight 300 with tight letter-spacing for editorial elegance.
 - **Data-density** — tabular figures for numeric data (workout stats, weights, reps, durations).
-- **Stripe-style depth** — subtle blue-tinted shadows, not heavy drop shadows. Cards float gently.
+- **Soft depth** — subtle blue-tinted shadows, not heavy drop shadows. Cards float gently.
 - **Pill buttons** — tight-radius pills with `8px 16px` padding as the primary CTA shape.
-- **Dark dashboard shell** — the app's dark mode (`#0d141b` / `#18222c`) mirrors Stripe's dark-app polarity.
+- **Dark dashboard shell** — the app's dark mode (`#0d141b` / `#18222c`) gives dashboards a dark-app polarity.
 
 ## Colors
 
@@ -64,10 +64,10 @@ This design system draws inspiration from Stripe's clean, data-dense aesthetic �
 
 ### Font Family
 
-The type stack uses **Geist Sans** (primary UI font) and **DM Serif Display** (display headings), with **Geist Mono** for code and tabular data. This replaces Stripe's proprietary Sohne with the app's existing, well-matched stack.
+The type stack uses **Geist Sans** (primary UI font) and **DM Serif Display** (display headings), with **Geist Mono** for code and tabular data.
 
 - **Display/Heading**: DM Serif Display for hero headlines, Geist Sans at weight 300 for section headings.
-- **Body/UI**: Geist Sans at weight 300 for body (matching Stripe's thin-weight editorial feel), weight 400 for buttons and captions.
+- **Body/UI**: Geist Sans at weight 300 for body (a thin-weight editorial feel), weight 400 for buttons and captions.
 - **Monospace/Tabular**: Geist Mono for code snippets and tabular numeric data.
 
 ### Hierarchy
@@ -92,7 +92,7 @@ The type stack uses **Geist Sans** (primary UI font) and **DM Serif Display** (d
 
 ### Principles
 
-- **Thin weight for body/display.** Body and display tiers at weight 300 — the editorial-light feel inspired by Stripe's Sohne thin.
+- **Thin weight for body/display.** Body and display tiers at weight 300 — an editorial-light feel.
 - **Tight letter-spacing on display.** Negative tracking on larger sizes for density and sophistication.
 - **Tabular figures for fitness data.** Any cell rendering weights, reps, sets, durations, or numeric stats uses `font-variant-numeric: tabular-nums` with tight tracking.
 - **DM Serif Display for impact.** Used sparingly on hero headlines and key marketing moments — the serif brings warmth and personality to the fitness brand.

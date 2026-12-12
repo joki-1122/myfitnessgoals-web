@@ -26,21 +26,6 @@ When pricing or FAQ content changes:
 - Update metadata if the page positioning changed.
 - Update JSON-LD if offer ranges, counts, or FAQ answers changed.
 
-## Testimonials And Reviews
-
-The landing page renders App Store reviews as plain DOM text. Some quotes shown on `/hr` are Croatian translations of reviews originally written in English (Jack Nickols, FantasticFour1234, Ivka123zt). The originals live on the App Store.
-
-**Hard rule: do NOT add `Review`, `AggregateRating`, or any review-related Schema.org JSON-LD for translated quotes.**
-
-[Google's structured data policy](https://developers.google.com/search/docs/appearance/structured-data/sd-policies#reviews) requires review markup to contain the author's verbatim words. Marking up a translated quote with the original author's name would violate that policy — risking rich-result demotion or structured-data spam penalties.
-
-If real `Review`-schema social proof is ever needed:
-
-- Mark up only the same-language original reviews (e.g. the 3 Croatian originals on `/hr`, the 3 English originals on `/en`).
-- Never wrap a translated quote in `Review` markup, even with a disclosure label.
-- Prefer linking out to the App Store / Play Store listing for the canonical aggregate rating.
-
-This rule applies to anything in `src/components/landing/Testimonials.tsx`, any future testimonial component, and any page that quotes user reviews.
 
 ## Definition Of Done
 

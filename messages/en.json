@@ -3254,26 +3254,6 @@
       "tools_description": "Estimate calories, protein, and one-rep max values before building a plan.",
       "read_more": "Open resource"
     },
-    "testimonials": {
-      "eyebrow": "Real reviews",
-      "title": "What athletes are saying",
-      "subtitle": "Real quotes from real users on the App Store. Names shown are public App Store reviewer handles.",
-      "list_aria": "Customer testimonials",
-      "item_aria": "Testimonial from {name}",
-      "rating_aria": "5 out of 5 stars rating",
-      "source_app_store": "App Store",
-      "see_all_reviews": "Read more reviews on the App Store",
-      "review_date_format": "May 2026",
-      "jack_name": "Jack Nickols",
-      "jack_title": "Integrates different features well",
-      "jack_message": "The app concept and design are great but more importantly it integrates my workout goals and routines and connects me with my PT directly (who can then follow my progress and comment on it directly). Well done!",
-      "fantastic_name": "FantasticFour1234",
-      "fantastic_title": "Clean and simple workout tracker",
-      "fantastic_message": "Been using this to track my gym sessions for the past few weeks. Clean interface, easy to log sets and follow routines. Does exactly what I need without overcomplicating things.",
-      "ivka_name": "Ivka123zt",
-      "ivka_title": "Excellent",
-      "ivka_message": "This app made a real difference for me. Its simplicity kept me on track, while the direct communication with a trainer added a personal, motivating touch. Highly recommended!"
-    },
     "faq": {
       "title": "Frequently Asked Questions",
       "subtitle": "Got questions? We've got answers. If you can't find what you're looking for, feel free to contact us.",

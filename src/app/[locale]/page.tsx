@@ -5,7 +5,6 @@ import { Footer } from '@/components/landing/Footer';
 import { Hero } from '@/components/landing/Hero';
 import { Stats } from '@/components/landing/Stats';
 import { Benefits } from '@/components/landing/Benefits/Benefits';
-import { Testimonials } from '@/components/landing/Testimonials';
 import { SeoResources } from '@/components/landing/SeoResources';
 import { FAQ } from '@/components/landing/FAQ';
 import { Contact } from '@/components/landing/Contact';
@@ -102,7 +101,6 @@ export default async function LandingPage({ params }: Props) {
         <Hero locale={locale} />
         <Stats locale={locale} />
         <Benefits locale={locale} />
-        <Testimonials locale={locale} />
         <SeoResources locale={locale} />
         <FAQ locale={locale} />
         <CTA locale={locale} />

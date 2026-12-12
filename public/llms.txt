@@ -48,11 +48,6 @@
 - [iOS App Store](https://apps.apple.com/hr/app/myfitnessgoals/id6758235747): Download for iPhone and iPad.
 - [Google Play](https://play.google.com/store/apps/details?id=org.hotfix.myfitnessgoals.androidApp): Download for Android.
 
-## Legal
-
-- [Privacy Policy](https://www.myfitnessgoals.app/en/legal/privacy): How user data is collected, stored, and processed.
-- [Terms of Service](https://www.myfitnessgoals.app/en/legal/terms): Terms governing use of the platform.
-
 ## Optional
 
 - [Sitemap XML](https://www.myfitnessgoals.app/sitemap.xml): Full machine-readable URL index, including the Croatian locale.

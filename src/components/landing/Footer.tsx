@@ -63,7 +63,7 @@ export async function Footer({ locale }: FooterProps) {
       aria-label={t('aria_label')}
     >
       <Container>
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link
@@ -135,30 +135,6 @@ export async function Footer({ locale }: FooterProps) {
             </ul>
           </nav>
 
-          {/* Legal Links */}
-          <nav aria-label={t('legal_nav_aria')}>
-            <h3 className="font-light text-foreground mb-4">{t('legal')}</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/legal/privacy"
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  aria-label={t('privacy_aria')}
-                >
-                  {t('privacy_policy')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/legal/terms"
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  aria-label={t('terms_aria')}
-                >
-                  {t('terms_of_service')}
-                </Link>
-              </li>
-            </ul>
-          </nav>
         </div>
 
         <div className="border-t border-border mt-12 pt-8">

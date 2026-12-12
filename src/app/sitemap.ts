@@ -27,7 +27,6 @@ const SITE_CONTENT_UPDATED_AT = new Date('2026-05-21');
 function priorityForPublicPage(page: string): number {
   if (page === '') return 1.0;
   if (page === '/features') return 0.9;
-  if (page.startsWith('/legal/')) return 0.3;
   return 0.8;
 }
 
@@ -36,7 +35,6 @@ function changeFrequencyForPublicPage(
 ): MetadataRoute.Sitemap[number]['changeFrequency'] {
   if (page === '') return 'weekly';
   if (page === '/tools') return 'monthly';
-  if (page.startsWith('/legal/')) return 'yearly';
   return 'weekly';
 }
 
@@ -58,8 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/blog',
     '/tools',
-    '/legal/privacy',
-    '/legal/terms',
   ];
 
   // Generate sitemap entries for each locale and page
